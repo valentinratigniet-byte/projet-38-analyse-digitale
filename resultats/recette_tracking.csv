@@ -1,0 +1,16 @@
+id,regle,mesure,valeur,statut,resultat
+T01,Chaque événement porte ga_session_id,part des événements sans ga_session_id,0.0,OK,"0,00 %"
+T02,Chaque page_view porte page_location,part des page_view sans page_location,0.0,OK,"0,00 %"
+T03,Chaque purchase porte un transaction_id renseigné,part des purchase sans transaction_id (ou « (not set) »),0.159171,KO,"15,92 %"
+T04,Chaque purchase porte value (CA),part des purchase sans value,0.0,OK,"0,00 %"
+T05,view_item porte le tableau items,part des view_item sans article,0.373489,KO,"37,35 %"
+T06,begin_checkout porte le tableau items,part des begin_checkout sans article,0.174575,KO,"17,46 %"
+T07,Un seul purchase par transaction (plusieurs transactions distinctes dans une session : normal),part des sessions avec achat qui envoient purchase plusieurs fois pour moins de transactions distinctes,0.062087,KO,"6,21 %"
+T08,Une transaction appartient à une seule session,transactions vues dans plusieurs sessions,15,KO,15
+T09,Le CA des achats = la somme du CA des articles,écart relatif value / somme des items,0.000152,OK,"0,02 %"
+T10,Un achat suit un passage en caisse dans la session,part des sessions avec achat sans begin_checkout,0.000619,OK,"0,06 %"
+T11,Un achat suit un ajout au panier (même session ou précédente),part des sessions avec achat sans add_to_cart,0.412541,À VÉRIFIER,"41,25 %"
+T12,"add_shipping_info est envoyé quand l'adresse est validée, pas à l'ouverture de la caisse",écart relatif sessions livraison / sessions caisse (0 = envoyés ensemble),9e-05,À VÉRIFIER,"0,01 %"
+T13,Chaque session commence par session_start,part des sessions sans session_start,0.014639,À VÉRIFIER,"1,46 %"
+T14,Chaque session a au moins une page vue,part des sessions sans page_view,0.073435,À VÉRIFIER,"7,34 %"
+T15,add_to_cart est envoyé chaque jour (au moins la moitié des passages en caisse),jours où add_to_cart < 50 % des begin_checkout,21,KO,21

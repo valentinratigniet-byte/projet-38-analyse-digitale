@@ -1,0 +1,24 @@
+# Tests sur des cas calculés à la main + le rapport Power BI regénéré doit être identique à celui du dépôt.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests (A/B test, recette du tracking, rapport Power BI)
+        run: python -m pytest tests -q
+      - name: Rapport Power BI à jour (PBIP regénéré = PBIP du dépôt)
+        run: |
+          python powerbi/generer_pbip.py
+          git diff --exit-code -- powerbi

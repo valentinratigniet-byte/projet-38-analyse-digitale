@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Analyse digitale"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f3ad3b95-25ed-b218-e435-3c39a5ebcfa5"
+  }
+}

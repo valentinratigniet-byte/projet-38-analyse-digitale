@@ -1,0 +1,106 @@
+segment,ordre,etape,sessions,taux_depuis_session,taux_depuis_etape_precedente
+Toutes,1,Session,275709,1.0,1.0
+Toutes,2,Fiche produit vue,56687,0.20560445977461744,0.20560445977461744
+Toutes,3,Ajout au panier,14656,0.05315749576546286,0.25854252297704944
+Toutes,4,Passage en caisse,7657,0.027772035007925022,0.5224481441048034
+Toutes,5,Livraison renseignée,7658,0.027775662020463606,1.0001305994514822
+Toutes,6,Paiement renseigné,5087,0.018450612783768392,0.664272656045965
+Toutes,7,Achat,3710,0.013456216518140503,0.7293100058973855
+"Toutes (période entière, tracking incomplet)",1,Session,360129,1.0,1.0
+"Toutes (période entière, tracking incomplet)",2,Fiche produit vue,77020,0.2138678084797392,0.2138678084797392
+"Toutes (période entière, tracking incomplet)",3,Ajout au panier,15188,0.04217377661893377,0.19719553362762918
+"Toutes (période entière, tracking incomplet)",4,Passage en caisse,11106,0.03083894937647343,0.7312351856728997
+"Toutes (période entière, tracking incomplet)",5,Livraison renseignée,11105,0.030836172593709476,0.9999099585809472
+"Toutes (période entière, tracking incomplet)",6,Paiement renseigné,6815,0.018923774536346697,0.6136875281404772
+"Toutes (période entière, tracking incomplet)",7,Achat,4848,0.013461842839649126,0.7113719735876742
+desktop,1,Session,160000,1.0,1.0
+desktop,2,Fiche produit vue,33077,0.20673125,0.20673125
+desktop,3,Ajout au panier,8491,0.05306875,0.2567040541766182
+desktop,4,Passage en caisse,4420,0.027625,0.5205511718289954
+desktop,5,Livraison renseignée,4420,0.027625,1.0
+desktop,6,Paiement renseigné,2904,0.01815,0.6570135746606335
+desktop,7,Achat,2102,0.0131375,0.7238292011019284
+mobile,1,Session,109565,1.0,1.0
+mobile,2,Fiche produit vue,22355,0.20403413498836306,0.20403413498836306
+mobile,3,Ajout au panier,5853,0.0534203440879843,0.2618206217848356
+mobile,4,Passage en caisse,3067,0.027992515858166384,0.5240047838715188
+mobile,5,Livraison renseignée,3068,0.0280016428604025,1.0003260515161396
+mobile,6,Paiement renseigné,2065,0.018847259617578608,0.6730769230769231
+mobile,7,Achat,1524,0.013909551407840094,0.7380145278450363
+tablet,1,Session,6144,1.0,1.0
+tablet,2,Fiche produit vue,1255,0.20426432291666666,0.20426432291666666
+tablet,3,Ajout au panier,312,0.05078125,0.24860557768924302
+tablet,4,Passage en caisse,170,0.027669270833333332,0.5448717948717948
+tablet,5,Livraison renseignée,170,0.027669270833333332,1.0
+tablet,6,Paiement renseigné,118,0.019205729166666668,0.6941176470588235
+tablet,7,Achat,84,0.013671875,0.711864406779661
+Recherche naturelle,1,Session,94810,1.0,1.0
+Recherche naturelle,2,Fiche produit vue,19000,0.20040080160320642,0.20040080160320642
+Recherche naturelle,3,Ajout au panier,4572,0.04822276131209788,0.24063157894736842
+Recherche naturelle,4,Passage en caisse,2318,0.024448897795591184,0.5069991251093613
+Recherche naturelle,5,Livraison renseignée,2318,0.024448897795591184,1.0
+Recherche naturelle,6,Paiement renseigné,1485,0.015662904756882184,0.6406384814495254
+Recherche naturelle,7,Achat,1055,0.011127518194283304,0.7104377104377104
+Accès direct,1,Session,63929,1.0,1.0
+Accès direct,2,Fiche produit vue,13005,0.20342880382924808,0.20342880382924808
+Accès direct,3,Ajout au panier,3394,0.05309014688169688,0.2609765474817378
+Accès direct,4,Passage en caisse,1753,0.027421045222043205,0.5164997053624042
+Accès direct,5,Livraison renseignée,1753,0.027421045222043205,1.0
+Accès direct,6,Paiement renseigné,1118,0.017488150917424016,0.6377638334284085
+Accès direct,7,Achat,819,0.012811087299973408,0.7325581395348837
+Non attribuable (masqué),1,Session,56783,1.0,1.0
+Non attribuable (masqué),2,Fiche produit vue,12035,0.21194723772960217,0.21194723772960217
+Non attribuable (masqué),3,Ajout au panier,3330,0.058644312558336124,0.27669297881179894
+Non attribuable (masqué),4,Passage en caisse,1799,0.031682017505239246,0.5402402402402402
+Non attribuable (masqué),5,Livraison renseignée,1799,0.031682017505239246,1.0
+Non attribuable (masqué),6,Paiement renseigné,1244,0.021907965412183223,0.6914952751528627
+Non attribuable (masqué),7,Achat,914,0.01609636687036613,0.7347266881028939
+Sites référents,1,Session,47998,1.0,1.0
+Sites référents,2,Fiche produit vue,10326,0.21513396391516312,0.21513396391516312
+Sites référents,3,Ajout au panier,2808,0.05850243760156673,0.27193492155723414
+Sites référents,4,Passage en caisse,1526,0.03179299137464061,0.5434472934472935
+Sites référents,5,Livraison renseignée,1527,0.03181382557606567,1.0006553079947575
+Sites référents,6,Paiement renseigné,1081,0.022521771740489187,0.7079240340537001
+Sites référents,7,Achat,803,0.01672986374432268,0.7428307123034228
+Recherche payante,1,Session,12189,1.0,1.0
+Recherche payante,2,Fiche produit vue,2321,0.19041758962999425,0.19041758962999425
+Recherche payante,3,Ajout au panier,552,0.0452867339404381,0.23782852218871176
+Recherche payante,4,Passage en caisse,261,0.02141274920009845,0.47282608695652173
+Recherche payante,5,Livraison renseignée,261,0.02141274920009845,1.0
+Recherche payante,6,Paiement renseigné,159,0.013044548363278365,0.6091954022988506
+Recherche payante,7,Achat,119,0.009762900976290097,0.7484276729559748
+Catalogue (catégorie ou produit),1,Session,124741,1.0,1.0
+Catalogue (catégorie ou produit),2,Fiche produit vue,30384,0.24357669090355216,0.24357669090355216
+Catalogue (catégorie ou produit),3,Ajout au panier,4634,0.03714897267137509,0.1525144813059505
+Catalogue (catégorie ou produit),4,Passage en caisse,2139,0.01714752968150007,0.4615882606819163
+Catalogue (catégorie ou produit),5,Livraison renseignée,2139,0.01714752968150007,1.0
+Catalogue (catégorie ou produit),6,Paiement renseigné,1504,0.012056982066842498,0.7031323048153343
+Catalogue (catégorie ou produit),7,Achat,1096,0.008786205016794798,0.7287234042553191
+Accueil,1,Session,122097,1.0,1.0
+Accueil,2,Fiche produit vue,24007,0.19662235763368469,0.19662235763368469
+Accueil,3,Ajout au panier,9103,0.07455547638353113,0.3791810721872787
+Accueil,4,Passage en caisse,4774,0.03910005978852879,0.5244424914863232
+Accueil,5,Livraison renseignée,4775,0.03910824999795245,1.0002094679514035
+Accueil,6,Paiement renseigné,3000,0.02457062827096489,0.6282722513089005
+Accueil,7,Achat,2186,0.01790379780010975,0.7286666666666667
+Inconnue (pas de page vue),1,Session,18494,1.0,1.0
+Inconnue (pas de page vue),2,Fiche produit vue,255,0.013788255650481238,0.013788255650481238
+Inconnue (pas de page vue),3,Ajout au panier,40,0.002162863631448037,0.1568627450980392
+Inconnue (pas de page vue),4,Passage en caisse,0,0.0,0.0
+Inconnue (pas de page vue),5,Livraison renseignée,0,0.0,
+Inconnue (pas de page vue),6,Paiement renseigné,0,0.0,
+Inconnue (pas de page vue),7,Achat,0,0.0,
+Panier ou connexion,1,Session,5855,1.0,1.0
+Panier ou connexion,2,Fiche produit vue,1563,0.26695132365499574,0.26695132365499574
+Panier ou connexion,3,Ajout au panier,760,0.12980358667805295,0.48624440179142675
+Panier ou connexion,4,Passage en caisse,677,0.11562766865926559,0.8907894736842106
+Panier ou connexion,5,Livraison renseignée,677,0.11562766865926559,1.0
+Panier ou connexion,6,Paiement renseigné,543,0.09274124679760888,0.8020679468242246
+Panier ou connexion,7,Achat,400,0.06831767719897523,0.7366482504604052
+"Recherche, aide ou autre",1,Session,4522,1.0,1.0
+"Recherche, aide ou autre",2,Fiche produit vue,478,0.10570544007076514,0.10570544007076514
+"Recherche, aide ou autre",3,Ajout au panier,119,0.02631578947368421,0.2489539748953975
+"Recherche, aide ou autre",4,Passage en caisse,67,0.014816452896948253,0.5630252100840336
+"Recherche, aide ou autre",5,Livraison renseignée,67,0.014816452896948253,1.0
+"Recherche, aide ou autre",6,Paiement renseigné,40,0.008845643520566122,0.5970149253731343
+"Recherche, aide ou autre",7,Achat,28,0.006191950464396285,0.7

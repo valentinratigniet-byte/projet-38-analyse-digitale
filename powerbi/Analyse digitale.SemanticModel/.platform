@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Analyse digitale"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b53ac690-c5c5-60aa-3cc6-a71994b0be7f"
+  }
+}

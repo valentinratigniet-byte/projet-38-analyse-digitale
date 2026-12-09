@@ -1,0 +1,4 @@
+expression Dossier = "C:\projet-38-analyse-digitale" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 168f002a-6299-6eb7-cc41-7269a9008c9e
+
+	annotation PBI_ResultType = Text

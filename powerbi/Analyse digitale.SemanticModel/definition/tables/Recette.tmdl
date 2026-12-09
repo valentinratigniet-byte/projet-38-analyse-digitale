@@ -1,0 +1,49 @@
+table Recette
+	lineageTag: 23698968-f47a-375e-460b-9c2b40de12ea
+
+	column 'Contrôle'
+		dataType: string
+		lineageTag: 4677207b-a648-b2bc-469d-2114a53d712d
+		summarizeBy: none
+		sourceColumn: id
+
+	column 'Règle du plan de taggage'
+		dataType: string
+		lineageTag: c8256c17-e056-e6ad-4c2e-117242042604
+		summarizeBy: none
+		sourceColumn: regle
+
+	column 'Mesure'
+		dataType: string
+		lineageTag: e92fa10f-c909-8854-be63-f43f8bcb1730
+		summarizeBy: none
+		sourceColumn: mesure
+
+	column 'Valeur'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 70c5eafd-0f09-6103-4d72-fc553fa258d3
+		summarizeBy: none
+		sourceColumn: valeur
+
+	column 'Statut'
+		dataType: string
+		lineageTag: d3d1975f-a2eb-2b55-5379-a47cc43e7109
+		summarizeBy: none
+		sourceColumn: statut
+
+	column 'Résultat'
+		dataType: string
+		lineageTag: 8ea7c616-fc75-77c2-6fe6-2c5e8966cb76
+		summarizeBy: none
+		sourceColumn: resultat
+
+	partition Recette = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Dossier & "\resultats\recette_tracking.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"valeur", type number}}, "en-US")
+				in
+				    Types

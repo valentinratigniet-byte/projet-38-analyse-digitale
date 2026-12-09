@@ -1,0 +1,22 @@
+table 'Étapes'
+	lineageTag: ef0cd849-3934-65bf-cf0e-2eaaea012114
+
+	column Ordre
+		dataType: int64
+		formatString: 0
+		lineageTag: 84901cc4-7f7f-e76a-4960-ff95053e00bf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordre]
+
+	column 'Étape'
+		dataType: string
+		lineageTag: d6cafa52-0e80-b77e-263f-278c924d7644
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Étape]
+		sortByColumn: Ordre
+
+	partition 'Étapes' = calculated
+		mode: import
+		source = DATATABLE("Ordre", INTEGER, "Étape", STRING, {{1, "Session"}, {2, "Fiche produit vue"}, {3, "Ajout au panier"}, {4, "Passage en caisse"}, {5, "Livraison renseignée"}, {6, "Paiement renseigné"}, {7, "Achat"}})

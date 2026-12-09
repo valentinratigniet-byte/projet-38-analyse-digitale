@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "c206a6da3b0cf9c772af",
+  "position": {
+    "x": 16,
+    "y": 652,
+    "z": 11000,
+    "height": 48,
+    "width": 1248,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Source : export GA4 anonymisé de la boutique Google Merchandise Store (BigQuery public), 01/11/2020-31/01/2021. « <Other> » et « (data deleted) » : valeurs masquées par Google, regroupées en « Non attribuable ».",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5F6B6D",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

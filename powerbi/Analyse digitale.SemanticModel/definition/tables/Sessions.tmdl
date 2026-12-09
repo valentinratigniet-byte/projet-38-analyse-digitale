@@ -1,0 +1,188 @@
+table Sessions
+	lineageTag: 86294aa0-233c-0b01-dcd5-1665d53c1d55
+
+	/// Nombre de sessions GA4 (utilisateur + ga_session_id).
+	measure 'Sessions' = COUNTROWS(Sessions)
+		formatString: #,0
+		lineageTag: 64037a38-f797-89d6-290b-fc8048e4a9d5
+
+	/// Utilisateurs distincts (user_pseudo_id).
+	measure 'Utilisateurs' = DISTINCTCOUNT(Sessions[utilisateur])
+		formatString: #,0
+		lineageTag: 32657d68-89bb-0346-38c2-e611a1952bf0
+
+	/// Sessions qui envoient au moins un purchase.
+	measure 'Sessions avec achat' = CALCULATE([Sessions], Sessions[achat] = 1)
+		formatString: #,0
+		lineageTag: e9c15b96-6b33-b472-c3c9-22a5f5aa72ff
+
+	/// Sessions avec achat / sessions.
+	measure 'Taux de conversion' = DIVIDE([Sessions avec achat], [Sessions])
+		formatString: 0.00 %;-0.00 %;0.00 %
+		lineageTag: 508138d8-7871-07b3-553b-a0766cd75536
+
+	/// Somme de purchase_revenue_in_usd.
+	measure 'Chiffre d''affaires' = SUM(Sessions[ca])
+		formatString: #,0.00" $"
+		lineageTag: 8725893a-f34a-a500-8e9a-fe2b16b2050e
+
+	/// CA / sessions avec achat.
+	measure 'Panier moyen' = DIVIDE([Chiffre d'affaires], [Sessions avec achat])
+		formatString: #,0.00" $"
+		lineageTag: c1887516-8677-0998-96bb-9b7ae280c4c3
+
+	/// North Star : CA par session = taux de conversion × panier moyen.
+	measure 'CA par session' = DIVIDE([Chiffre d'affaires], [Sessions])
+		formatString: 0.000" $"
+		lineageTag: 64777bc8-87ba-f56e-4d82-fbcbd7eb38e2
+
+	/// Sessions avec add_to_cart / sessions. Fiable à partir du 25/11/2020 (recette T15).
+	measure 'Taux d''ajout au panier' = DIVIDE(CALCULATE([Sessions], Sessions[ajout_panier] = 1), [Sessions])
+		formatString: 0.00 %;-0.00 %;0.00 %
+		lineageTag: 4a49fbdf-4fed-3767-b878-7ab423a2f74e
+
+	/// Entonnoir ouvert, sur la période au tracking complet (25/11/2020-31/01/2021).
+	measure 'Sessions à l''étape' =
+			VAR t = CALCULATETABLE(Sessions, Sessions[tracking_complet] = 1)
+			RETURN SWITCH(SELECTEDVALUE('Étapes'[Ordre]),
+			    1, COUNTROWS(t),
+			    2, COUNTROWS(FILTER(t, Sessions[fiche_vue] = 1)),
+			    3, COUNTROWS(FILTER(t, Sessions[ajout_panier] = 1)),
+			    4, COUNTROWS(FILTER(t, Sessions[caisse] = 1)),
+			    5, COUNTROWS(FILTER(t, Sessions[livraison] = 1)),
+			    6, COUNTROWS(FILTER(t, Sessions[paiement] = 1)),
+			    7, COUNTROWS(FILTER(t, Sessions[achat] = 1)))
+		formatString: #,0
+		lineageTag: 589d29fc-85c0-b877-d030-d3f7ef300e9a
+
+	/// Part des sessions de l'étape précédente qui atteignent celle-ci.
+	measure 'Passage depuis l''étape précédente' =
+			VAR o = SELECTEDVALUE('Étapes'[Ordre])
+			VAR prec = CALCULATE([Sessions à l'étape], REMOVEFILTERS('Étapes'), 'Étapes'[Ordre] = o - 1)
+			RETURN IF(o = 1, 1, DIVIDE([Sessions à l'étape], prec))
+		formatString: 0.00 %;-0.00 %;0.00 %
+		lineageTag: 981a87cd-4d3f-9a4d-bbd7-d02733c39064
+
+	/// Contrôles de la recette du tracking en échec.
+	measure 'Contrôles KO' = CALCULATE(COUNTROWS(Recette), Recette[Statut] = "KO")
+		formatString: 0
+		lineageTag: 3f3315de-add8-4578-b30a-cafe404db4f3
+
+	/// Écarts à expliquer.
+	measure 'Contrôles à vérifier' = CALCULATE(COUNTROWS(Recette), Recette[Statut] = "À VÉRIFIER")
+		formatString: 0
+		lineageTag: e7182392-0688-0b3c-9ec6-d8057be4fbee
+
+	column session
+		dataType: string
+		lineageTag: 7c531ecc-9566-e2a5-c40f-4e217847a179
+		summarizeBy: none
+		sourceColumn: session
+
+	column utilisateur
+		dataType: string
+		lineageTag: 865cbd65-2d68-7ce4-72c6-7c2945f52e3c
+		summarizeBy: none
+		sourceColumn: utilisateur
+
+	column jour
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 80fa1a95-5946-d61c-6f29-1cb1dd8df664
+		summarizeBy: none
+		sourceColumn: jour
+
+	column semaine
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 1c719229-4986-203d-f7a9-bc55ca2a85f9
+		summarizeBy: none
+		sourceColumn: semaine
+
+	column appareil
+		dataType: string
+		lineageTag: 56c15582-54b5-0c09-6953-062682c6ce22
+		summarizeBy: none
+		sourceColumn: appareil
+
+	column canal
+		dataType: string
+		lineageTag: 9fe5f2bd-5b15-3e0a-2683-9140fca7d309
+		summarizeBy: none
+		sourceColumn: canal
+
+	column type_entree
+		dataType: string
+		lineageTag: 578fcb45-0ad3-6c75-b62e-6afcbd9b5977
+		summarizeBy: none
+		sourceColumn: type_entree
+
+	column pays
+		dataType: string
+		lineageTag: ed412f0d-dc7d-1986-058f-278ca1ac912e
+		summarizeBy: none
+		sourceColumn: pays
+
+	column fiche_vue
+		dataType: int64
+		formatString: 0
+		lineageTag: c0b89064-18c9-7cc5-b498-08e237cc8b59
+		summarizeBy: none
+		sourceColumn: fiche_vue
+
+	column ajout_panier
+		dataType: int64
+		formatString: 0
+		lineageTag: 3aa1e7b1-f267-b757-a339-0ac419ce948c
+		summarizeBy: none
+		sourceColumn: ajout_panier
+
+	column caisse
+		dataType: int64
+		formatString: 0
+		lineageTag: bc1a01a5-bf99-72d4-54b1-4a9608341f8e
+		summarizeBy: none
+		sourceColumn: caisse
+
+	column livraison
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de3dfd8-b98d-bcf5-f2cc-47274ee373ae
+		summarizeBy: none
+		sourceColumn: livraison
+
+	column paiement
+		dataType: int64
+		formatString: 0
+		lineageTag: a35ce739-c04f-baa0-1bb1-c826fa1fd9c7
+		summarizeBy: none
+		sourceColumn: paiement
+
+	column achat
+		dataType: int64
+		formatString: 0
+		lineageTag: 9950fade-9266-eab7-8179-42befd0901a6
+		summarizeBy: none
+		sourceColumn: achat
+
+	column ca
+		dataType: double
+		formatString: #,0.00" $"
+		lineageTag: ad0da582-b1dc-9cb2-00ea-9e97e22bea25
+		summarizeBy: none
+		sourceColumn: ca
+
+	column tracking_complet
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ef387b2-8d72-a250-afa1-a342d635a810
+		summarizeBy: none
+		sourceColumn: tracking_complet
+
+	partition Sessions = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(Dossier & "\data\pbi\sessions.parquet"))
+				in
+				    Source

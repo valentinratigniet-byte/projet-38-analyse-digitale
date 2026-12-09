@@ -1,0 +1,9 @@
+.env
+*.key
+__pycache__/
+.venv/
+.pytest_cache/
+# données : téléchargées ou extraites, jamais versionnées (voir README, « Rejouer »)
+data/
+# cache et réglages locaux de Power BI Desktop
+powerbi/**/.pbi/
